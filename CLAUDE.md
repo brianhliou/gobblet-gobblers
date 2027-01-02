@@ -16,7 +16,7 @@ by **retrograde analysis**, not forward minimax — see "The solver" below for w
 distinction matters.
 
 - 531.5M reachable positions; 370.9M non-terminal (185.4M first-player wins, 185.3M
-  second-player wins, 208,563 draws ≈ 0.04%).
+  second-player wins, 208,563 draws ≈ 0.06%).
 - Solve: ~30 min, peak ~12 GB RAM, 14 cores. State packs into a `u64`.
 
 ## Game Rules

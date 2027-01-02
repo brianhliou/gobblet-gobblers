@@ -48,14 +48,14 @@ The solve is a two-phase retrograde analysis in Rust (`solver/`), not taken on f
   RAM, 14 cores.
 - **531.5M reachable** positions; **370.9M non-terminal**, of which 185.4M are
   first-player wins, 185.3M are second-player wins, and draws are rare — 208,563,
-  **0.04%** — because gobbling keeps almost every position decisive. The initial
+  **0.06%** — because gobbling keeps almost every position decisive. The initial
   position is a **first-player win in 13 plies**.
 - Packed into a **~531 MB** compact tablebase (minimal perfect hash + one
   signed-distance byte per position) — this is what the live explorer probes, served
   from Railway.
 - **Stacking ablation:** re-solving with gobbling disabled collapses the game to
-  **~1.4M positions and a 10-ply win** — direct evidence that stacking, not the reveal
-  rule, is what makes it deep.
+  **~1.4M positions and a 10-ply win** — stacking is a source of the depth. The reveal
+  rule has not been tested cleanly.
 
 ```sh
 cd solver
@@ -83,7 +83,7 @@ has a definite value. Enumerating all 370.9M non-terminal positions reachable fr
 start and running retrograde analysis (backward induction from terminal positions)
 labels each a win, loss, or draw with its distance to mate. The first player wins in 13
 plies with perfect play; wins split almost exactly evenly across the position space
-(185.4M to 185.3M), and genuine draws are rare (208,563, 0.04%) because gobbling keeps
+(185.4M to 185.3M), and genuine draws are rare (208,563, 0.06%) because gobbling keeps
 the board decisive. Being solved doesn't make it unfun to play — the perfect lines run
 well past what a person tracks at the table.
 
